@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pistachmoney — Watch ads, earn Bitcoin</title>
+<meta name="description" content="Pistachmoney is a rewards app: choose to watch video ads, answer surveys and earn small Bitcoin rewards, withdrawn over the Lightning Network. Launching soon.">
+<style>
+/* VOICE: friendly fintech, light and clear
+   IDEA: a pistachio-green piggy bank that fills with sats
+   PICTURE: phone card showing the earn flow
+   COLOUR/TYPE: pistachio green field, Bitcoin orange accent, dark ink; Outfit
+   LAYOUT: hero, three steps, partners section, footer with legal links */
+:root{color-scheme:light dark;--bg:light-dark(#f7fbf2,#0f1a12);--ink:light-dark(#14231a,#eef6ea);--muted:light-dark(#4d6152,#a9bfab);--green:#93c572;--deep:light-dark(#2f6b3a,#b7e39a);--orange:#f7931a;--card:light-dark(#ffffff,#18281c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Outfit",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--deep)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,18px)}
+h1,h2{line-height:1.08;text-wrap:balance;margin:0 0 14px}
+h1{font-size:clamp(36px,6vw,58px)}h2{font-size:clamp(26px,4vw,36px)}
+.lang{display:flex;gap:8px;justify-content:flex-end;padding-top:16px}
+.lang button{font:inherit;font-size:14px;border:1px solid var(--green);background:none;color:var(--ink);border-radius:20px;padding:6px 14px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--green);color:#14231a}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="wrap lang"><button data-l="en" aria-pressed="true">English</button><button data-l="fr" aria-pressed="false">Français</button></div>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding:36px 0 56px}
+.brand{font-weight:800;font-size:22px;color:var(--deep)}.brand b{color:var(--orange)}
+.lead{font-size:19px;color:var(--muted);max-width:34em}
+.badge{display:inline-block;background:var(--orange);color:#fff;font-weight:700;border-radius:20px;padding:6px 14px;font-size:14px;margin-bottom:16px}
+.cta{display:inline-block;margin-top:18px;background:var(--deep);color:var(--bg);text-decoration:none;font-weight:700;border-radius:14px;padding:14px 22px}
+.phone{justify-self:center;width:min(300px,80vw);aspect-ratio:9/17;border-radius:36px;background:var(--card);border:10px solid #14231a;box-shadow:0 24px 60px rgba(47,107,58,.25);padding:22px 18px;display:flex;flex-direction:column;gap:14px}
+.phone .bal{text-align:center;background:light-dark(#eef7e6,#203626);border-radius:18px;padding:18px}
+.phone .bal strong{display:block;font-size:40px;color:var(--orange);line-height:1.1}
+.phone .play{flex:1;border-radius:20px;background:var(--green);display:grid;place-items:center;color:#14231a;font-weight:800;font-size:44px}
+.phone .btn{background:var(--orange);color:#fff;border-radius:14px;text-align:center;padding:12px;font-weight:700}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+</style>
+<header class="wrap hero">
+  <div>
+    <div class="brand">Pistach<b>money</b></div>
+    <span class="badge" data-en="Launching soon" data-fr="Lancement bientôt">Launching soon</span>
+    <h1 data-en="Watch ads. Earn Bitcoin." data-fr="Regarde des pubs. Gagne du Bitcoin.">Watch ads. Earn Bitcoin.</h1>
+    <p class="lead" data-en="Pistachmoney is a rewards app: you choose to watch video ads and answer surveys, and you earn small amounts of Bitcoin (sats) that you can withdraw to your own wallet over the Lightning Network." data-fr="Pistachmoney est une appli de récompenses : tu choisis de regarder des pubs vidéo et de répondre à des sondages, et tu gagnes de petites sommes en Bitcoin (des sats), à retirer sur ton propre portefeuille via le réseau Lightning.">Pistachmoney is a rewards app: you choose to watch video ads and answer surveys, and you earn small amounts of Bitcoin (sats) that you can withdraw to your own wallet over the Lightning Network.</p>
+    <a class="cta" href="mailto:contact@pistachmoney.com" data-en="Contact: contact@pistachmoney.com" data-fr="Contact : contact@pistachmoney.com">Contact: contact@pistachmoney.com</a>
+  </div>
+  <div class="phone" aria-hidden="true">
+    <div class="bal"><span data-en="Your balance" data-fr="Ton solde">Your balance</span><strong>1 250</strong>sats</div>
+    <div class="play">▶</div>
+    <div class="btn" data-en="Watch a video · +3 sats" data-fr="Regarder une vidéo · +3 sats">Watch a video · +3 sats</div>
+  </div>
+</header>
+
+<style>
+.band{padding:56px 0;background:var(--card)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
+.step{border-top:4px solid var(--green);padding-top:14px}
+.step .n{font-weight:800;color:var(--orange);font-size:28px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap">
+  <h2 data-en="How it works" data-fr="Comment ça marche">How it works</h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><strong data-en="Choose a video or a survey" data-fr="Choisis une vidéo ou un sondage">Choose a video or a survey</strong><p data-en="Every ad is opt-in. You see the reward before you start." data-fr="Chaque pub est à ta demande. Tu vois la récompense avant de commencer.">Every ad is opt-in. You see the reward before you start.</p></div>
+    <div class="step"><div class="n">2</div><strong data-en="Earn sats" data-fr="Gagne des sats">Earn sats</strong><p data-en="Part of the advertising revenue is converted into Bitcoin and credited to you once our partner validates it." data-fr="Une part des revenus publicitaires est convertie en Bitcoin et créditée une fois validée par notre partenaire.">Part of the advertising revenue is converted into Bitcoin and credited to you once our partner validates it.</p></div>
+    <div class="step"><div class="n">3</div><strong data-en="Withdraw from €1" data-fr="Retire dès 1 €">Withdraw from €1</strong><p data-en="Send your sats to your own Lightning wallet through a licensed payment provider." data-fr="Envoie tes sats sur ton portefeuille Lightning via un prestataire de paiement agréé.">Send your sats to your own Lightning wallet through a licensed payment provider.</p></div>
+  </div>
+</div></section>
+
+<style>
+.partners{padding:56px 0}
+.partners p{max-width:44em;color:var(--muted)}
+footer{border-top:1px solid light-dark(#d9e8cf,#2a3d2e);padding:28px 0 40px;font-size:14px;color:var(--muted)}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
+</style>
+<section class="wrap partners">
+  <h2 data-en="For advertising partners" data-fr="Pour les partenaires publicitaires">For advertising partners</h2>
+  <p data-en="Pistachmoney is a rewarded advertising platform for web, Android and iOS, launching worldwide. Users are verified (one account per device, confirmed email) and rewards are only credited after server-to-server confirmation. To discuss a partnership, write to contact@pistachmoney.com." data-fr="Pistachmoney est une plateforme de publicité récompensée pour le web, Android et iOS, qui se lance dans le monde entier. Les utilisateurs sont vérifiés (un compte par appareil, e-mail confirmé) et les récompenses ne sont créditées qu'après confirmation serveur à serveur. Pour un partenariat : contact@pistachmoney.com.">Pistachmoney is a rewarded advertising platform for web, Android and iOS, launching worldwide. Users are verified (one account per device, confirmed email) and rewards are only credited after server-to-server confirmation. To discuss a partnership, write to contact@pistachmoney.com.</p>
+</section>
+
+<footer class="wrap">
+  <div class="links">
+    <a href="cgu.html" data-en="Terms of use (FR)" data-fr="Conditions générales d'utilisation">Terms of use (FR)</a>
+    <a href="confidentialite.html" data-en="Privacy policy (FR)" data-fr="Politique de confidentialité">Privacy policy (FR)</a>
+    <a href="mailto:contact@pistachmoney.com">contact@pistachmoney.com</a>
+  </div>
+  <p>© 2026 Pistachmoney — Ilyes Erramdani, France.</p>
+</footer>
+
+<script>
+{
+  const apply = (lang) => {
+    document.documentElement.lang = lang;
+    for (const el of document.querySelectorAll('[data-en]')) el.textContent = el.dataset[lang];
+    for (const b of document.querySelectorAll('.lang button')) b.setAttribute('aria-pressed', String(b.dataset.l === lang));
+    try { localStorage.setItem('lang', lang); } catch {}
+  };
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch {}
+  apply(saved || (navigator.language || 'en').toLowerCase().startsWith('fr') ? (saved || 'fr') : 'en');
+  for (const b of document.querySelectorAll('.lang button')) b.addEventListener('click', () => apply(b.dataset.l));
+}
+</script>
+</body>
+</html>
