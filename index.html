@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pistachmoney – Des sondages payés, en petits montants honnêtes</title>
-  <meta name="description" content="Réponds à des sondages courts et teste des jeux. Les entreprises paient, Pistachmoney te reverse la moitié. Gratuit, sans carte bancaire, retrait dès 1 €.">
+  <meta name="description" content="Réponds à des sondages courts et teste des jeux. Les entreprises paient pour ton avis, tu reçois ta part. Gratuit, sans carte bancaire, retrait dès 1 €.">
   <link rel="canonical" href="https://www.pistachmoney.com/">
   <meta name="theme-color" content="#1E3A17">
   <meta property="og:title" content="Pistachmoney – Des sondages payés, en petits montants honnêtes">
-  <meta property="og:description" content="Les entreprises paient pour ton avis, on te reverse la moitié. Gratuit, sans carte bancaire, retrait dès 1 €.">
+  <meta property="og:description" content="Les entreprises paient pour ton avis, tu reçois ta part. Gratuit, sans carte bancaire, retrait dès 1 €.">
   <meta property="og:image" content="https://app.pistachmoney.com/og-image.png">
   <meta property="og:url" content="https://www.pistachmoney.com/">
   <meta property="og:type" content="website">
@@ -63,23 +63,21 @@
     .reassure { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.95rem; color: var(--gris); }
     .reassure li::before { content: "✓ "; color: var(--foret); font-weight: 800; }
 
-    /* Où va l'argent : la coque qui s'ouvre en deux */
-    .split { align-self: center; }
-    .split h2 { font-size: 1.35rem; margin-bottom: 4px; }
-    .split .lead { color: var(--gris); font-size: 0.98rem; margin-bottom: 14px; }
-    .paid { background: var(--foret); color: var(--blanc); border-radius: 22px 22px 8px 8px; padding: 16px 18px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-    .paid span { font-size: 0.98rem; opacity: 0.9; }
-    .paid strong { font-family: var(--titre); font-size: 1.9rem; font-weight: 800; }
-    .halves { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
-    .half { border-radius: 8px 8px 90px 90px / 8px 8px 60px 60px; padding: 16px 14px 34px; text-align: center; }
-    .half span { display: block; font-size: 0.95rem; font-weight: 650; }
-    .half strong { display: block; font-family: var(--titre); font-size: 2.1rem; font-weight: 800; color: var(--foret); line-height: 1.1; margin-top: 4px; }
-    .toi { background: var(--pistache); }
-    .nous { background: var(--coque); }
-    .split .note { margin-top: 12px; font-size: 0.92rem; color: var(--gris); }
+    /* Exemples de missions : des tickets, montant en pastille pistache */
+    .examples { align-self: center; }
+    .examples h2 { font-size: 1.35rem; margin-bottom: 4px; }
+    .examples .lead { color: var(--gris); font-size: 0.98rem; margin-bottom: 14px; }
+    .missions { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .missions li { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--blanc); border-radius: 18px; padding: 14px 14px 14px 18px; font-weight: 650; }
+    .missions li::before { content: "✎"; color: var(--foret); margin-right: -4px; }
+    .missions li span { flex: 1; }
+    .missions strong { font-family: var(--titre); font-weight: 800; font-size: 1.3rem; color: var(--foret); background: var(--pistache); border-radius: 999px; padding: 6px 14px; }
+    .examples .note { margin-top: 12px; font-size: 0.92rem; color: var(--gris); }
     @media (prefers-reduced-motion: no-preference) {
-      .halves { animation: ouvre 700ms cubic-bezier(.2,.8,.2,1) 250ms both; }
-      @keyframes ouvre { from { gap: 0; transform: translateY(-6px); } to { gap: 8px; transform: none; } }
+      .missions li { animation: arrive 500ms cubic-bezier(.2,.8,.2,1) both; }
+      .missions li:nth-child(2) { animation-delay: 120ms; }
+      .missions li:nth-child(3) { animation-delay: 240ms; }
+      @keyframes arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
     }
 
     /* Sections */
@@ -134,7 +132,7 @@
       <div class="hero-grid">
         <div>
           <h1>Ton avis contre de vrais centimes.</h1>
-          <p class="sub">Réponds à des sondages de 1 à 15 minutes et teste des jeux. Les entreprises paient pour ça, et on te reverse la moitié. Retrait dès 1 €.</p>
+          <p class="sub">Réponds à des sondages de 1 à 15 minutes et teste des jeux. Les entreprises paient pour ton avis, et tu reçois ta part. Retrait dès 1 €.</p>
           <a class="cta" data-app href="https://app.pistachmoney.com/">Essayer un sondage</a>
           <ul class="reassure">
             <li>Gratuit</li>
@@ -142,15 +140,15 @@
             <li>Pas de compte pour commencer</li>
           </ul>
         </div>
-        <div class="split" aria-label="Exemple de partage de l’argent d’un sondage">
-          <h2>Où va l’argent</h2>
-          <p class="lead">Exemple pour un sondage court :</p>
-          <div class="paid"><span>L’entreprise paie</span><strong>0,80 €</strong></div>
-          <div class="halves">
-            <div class="half toi"><span>Toi</span><strong>0,40 €</strong></div>
-            <div class="half nous"><span>Pistachmoney</span><strong>0,40 €</strong></div>
-          </div>
-          <p class="note">Le montant exact est affiché avant chaque mission. Tu ne paies jamais rien.</p>
+        <div class="examples">
+          <h2>Exemples de missions</h2>
+          <p class="lead">Vues sur Pistachmoney cette semaine :</p>
+          <ul class="missions">
+            <li><span>Sondage de 1 min</span><strong>+0,49 €</strong></li>
+            <li><span>Sondage de 2 min</span><strong>+0,67 €</strong></li>
+            <li><span>Sondage de 1 min</span><strong>+0,24 €</strong></li>
+          </ul>
+          <p class="note">Les missions et les montants changent chaque jour. Le gain exact est affiché avant de commencer, et tu ne paies jamais rien.</p>
         </div>
       </div>
     </div>
@@ -194,7 +192,7 @@
         </details>
         <details>
           <summary>Qui paie vraiment ?</summary>
-          <p>Les entreprises qui créent les sondages et les jeux, par l’intermédiaire de régies spécialisées. Elles paient Pistachmoney quand ta participation est validée, et on te reverse la moitié.</p>
+          <p>Les entreprises qui créent les sondages et les jeux, par l’intermédiaire de régies spécialisées. Elles paient Pistachmoney quand ta participation est validée, et une part de ce paiement te revient.</p>
         </details>
         <details>
           <summary>Comment je suis payé ?</summary>
