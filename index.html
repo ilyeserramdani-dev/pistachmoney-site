@@ -2,19 +2,258 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <title>Pistachmoney — Gagne du Bitcoin en répondant à des sondages</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Pistachmoney : réponds à des sondages et à des offres, et gagne du Bitcoin (sats). Directement dans ton navigateur, rien à installer.">
-  <link rel="canonical" href="https://app.pistachmoney.com/">
-  <meta http-equiv="refresh" content="0; url=https://app.pistachmoney.com/">
-  <script>location.replace("https://app.pistachmoney.com/" + location.search);</script>
-  <link rel="stylesheet" href="style.css">
+  <title>Pistachmoney – Des sondages payés, en petits montants honnêtes</title>
+  <meta name="description" content="Réponds à des sondages courts et teste des jeux. Les entreprises paient, Pistachmoney te reverse la moitié. Gratuit, sans carte bancaire, retrait dès 1 €.">
+  <link rel="canonical" href="https://www.pistachmoney.com/">
+  <meta name="theme-color" content="#1E3A17">
+  <meta property="og:title" content="Pistachmoney – Des sondages payés, en petits montants honnêtes">
+  <meta property="og:description" content="Les entreprises paient pour ton avis, on te reverse la moitié. Gratuit, sans carte bancaire, retrait dès 1 €.">
+  <meta property="og:image" content="https://app.pistachmoney.com/og-image.png">
+  <meta property="og:url" content="https://www.pistachmoney.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: "Bricolage";
+      src: url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2-variations"),
+           url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
+      font-weight: 200 800;
+      font-display: swap;
+    }
+    :root {
+      --pistache: #93C572;
+      --pistache-pale: #DDEDC2;
+      --foret: #1E3A17;
+      --encre: #13240F;
+      --coque: #E6D7B9;
+      --peau: #7A2C4C;
+      --blanc: #FFFFFF;
+      --gris: #4A5A45;
+      --titre: "Bricolage", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+      --texte: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; font-family: var(--texte); font-size: 17px; line-height: 1.55; color: var(--encre); background: var(--blanc); }
+    a { color: var(--foret); }
+    a:focus-visible, summary:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid var(--peau); outline-offset: 3px; border-radius: 6px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    h1, h2, h3 { font-family: var(--titre); color: var(--foret); margin: 0; }
+    h2 { font-size: clamp(1.7rem, 5.5vw, 2.3rem); line-height: 1.08; letter-spacing: -0.015em; font-weight: 750; }
+    p { margin: 0; }
+
+    /* En-tête */
+    .top { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--titre); font-weight: 750; font-size: 1.2rem; color: var(--foret); }
+    .logo img { width: 34px; height: 34px; border-radius: 9px; }
+    .top-link { font-weight: 650; text-decoration: none; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--foret); font-size: 0.95rem; }
+
+    /* Accroche */
+    .hero { background: var(--pistache-pale); padding-bottom: 44px; }
+    .hero-grid { display: grid; gap: 36px; padding-top: 18px; }
+    .hero h1 { font-size: clamp(2.5rem, 11vw, 4.4rem); line-height: 0.98; letter-spacing: -0.03em; font-weight: 800; max-width: 11ch; }
+    .hero .sub { margin-top: 18px; font-size: 1.12rem; max-width: 34ch; color: var(--encre); }
+    .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 28px; margin-top: 26px; border-radius: 16px; background: var(--foret); color: var(--blanc); font-weight: 750; font-size: 1.1rem; text-decoration: none; width: 100%; max-width: 380px; }
+    .cta:hover { background: var(--encre); }
+    .reassure { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.95rem; color: var(--gris); }
+    .reassure li::before { content: "✓ "; color: var(--foret); font-weight: 800; }
+
+    /* Où va l'argent : la coque qui s'ouvre en deux */
+    .split { align-self: center; }
+    .split h2 { font-size: 1.35rem; margin-bottom: 4px; }
+    .split .lead { color: var(--gris); font-size: 0.98rem; margin-bottom: 14px; }
+    .paid { background: var(--foret); color: var(--blanc); border-radius: 22px 22px 8px 8px; padding: 16px 18px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .paid span { font-size: 0.98rem; opacity: 0.9; }
+    .paid strong { font-family: var(--titre); font-size: 1.9rem; font-weight: 800; }
+    .halves { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .half { border-radius: 8px 8px 90px 90px / 8px 8px 60px 60px; padding: 16px 14px 34px; text-align: center; }
+    .half span { display: block; font-size: 0.95rem; font-weight: 650; }
+    .half strong { display: block; font-family: var(--titre); font-size: 2.1rem; font-weight: 800; color: var(--foret); line-height: 1.1; margin-top: 4px; }
+    .toi { background: var(--pistache); }
+    .nous { background: var(--coque); }
+    .split .note { margin-top: 12px; font-size: 0.92rem; color: var(--gris); }
+    @media (prefers-reduced-motion: no-preference) {
+      .halves { animation: ouvre 700ms cubic-bezier(.2,.8,.2,1) 250ms both; }
+      @keyframes ouvre { from { gap: 0; transform: translateY(-6px); } to { gap: 8px; transform: none; } }
+    }
+
+    /* Sections */
+    section.block { padding: 52px 0; }
+    .steps { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 22px; counter-reset: etape; }
+    .steps li { counter-increment: etape; display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: start; }
+    .steps li::before { content: counter(etape); font-family: var(--titre); font-weight: 800; font-size: 2.6rem; line-height: 1; color: var(--pistache); }
+    .steps h3 { font-size: 1.2rem; margin-bottom: 4px; }
+    .steps p { color: var(--gris); }
+
+    .proof { background: var(--foret); color: var(--blanc); border-radius: 20px; padding: 22px; margin-top: 30px; }
+    .proof strong { font-family: var(--titre); font-size: 1.6rem; display: block; }
+
+    .video-row { display: grid; gap: 22px; align-items: center; margin-top: 8px; }
+    .video-row video { width: 100%; max-width: 320px; border-radius: 18px; background: var(--foret); display: block; }
+    .video-row p { color: var(--gris); max-width: 40ch; }
+
+    .faq { background: var(--pistache-pale); }
+    .faq details { background: var(--blanc); border-radius: 14px; padding: 0 18px; margin-top: 10px; }
+    .faq details:first-of-type { margin-top: 24px; }
+    .faq summary { cursor: pointer; list-style: none; padding: 17px 28px 17px 0; font-weight: 700; position: relative; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; position: absolute; right: 0; top: 12px; font-family: var(--titre); font-size: 1.6rem; color: var(--foret); }
+    .faq details[open] summary::after { content: "–"; }
+    .faq details p { padding: 0 0 18px; color: var(--gris); }
+    .faq .big summary { font-size: 1.1rem; }
+
+    .end { text-align: left; }
+    .end p { margin-top: 10px; color: var(--gris); max-width: 42ch; }
+
+    footer { background: var(--foret); color: var(--pistache-pale); padding: 30px 0 40px; font-size: 0.95rem; }
+    footer a { color: var(--blanc); }
+    footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 12px; }
+
+    @media (min-width: 900px) {
+      .hero { padding-bottom: 70px; }
+      .hero-grid { grid-template-columns: 1.25fr 1fr; gap: 64px; padding-top: 40px; }
+      .cta { width: auto; }
+      .steps { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+      .video-row { grid-template-columns: 320px 1fr; gap: 40px; }
+      section.block { padding: 76px 0; }
+    }
+  </style>
 </head>
 <body>
-  <main style="max-width:560px;margin:15vh auto;padding:0 20px;text-align:center">
-    <h1>Pistachmoney</h1>
-    <p>Ouverture du site… Si rien ne se passe, <a href="https://app.pistachmoney.com/">clique ici</a>.</p>
-    <p><a href="presentation.html">Présentation</a> · <a href="cgu.html">CGU</a> · <a href="confidentialite.html">Confidentialité</a></p>
+  <header class="hero">
+    <div class="wrap">
+      <div class="top">
+        <a class="logo" href="./"><img src="favicon.png" alt="" width="34" height="34">Pistachmoney</a>
+        <a class="top-link" data-app href="https://app.pistachmoney.com/">Ouvrir l’appli</a>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <h1>Ton avis contre de vrais centimes.</h1>
+          <p class="sub">Réponds à des sondages de 1 à 15 minutes et teste des jeux. Les entreprises paient pour ça, et on te reverse la moitié. Retrait dès 1 €.</p>
+          <a class="cta" data-app href="https://app.pistachmoney.com/">Essayer un sondage</a>
+          <ul class="reassure">
+            <li>Gratuit</li>
+            <li>Sans carte bancaire</li>
+            <li>Pas de compte pour commencer</li>
+          </ul>
+        </div>
+        <div class="split" aria-label="Exemple de partage de l’argent d’un sondage">
+          <h2>Où va l’argent</h2>
+          <p class="lead">Exemple pour un sondage court :</p>
+          <div class="paid"><span>L’entreprise paie</span><strong>0,80 €</strong></div>
+          <div class="halves">
+            <div class="half toi"><span>Toi</span><strong>0,40 €</strong></div>
+            <div class="half nous"><span>Pistachmoney</span><strong>0,40 €</strong></div>
+          </div>
+          <p class="note">Le montant exact est affiché avant chaque mission. Tu ne paies jamais rien.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="block">
+      <div class="wrap">
+        <h2>Comment ça marche</h2>
+        <ol class="steps">
+          <li><div><h3>Choisis une mission</h3><p>Un sondage d’une minute, un jeu à tester ou une offre. La durée et le gain sont affichés avant de commencer.</p></div></li>
+          <li><div><h3>Réponds ou joue</h3><p>La mission s’ouvre chez l’entreprise partenaire. Quand elle valide ta participation, le gain arrive sur ton solde.</p></div></li>
+          <li><div><h3>Retire dès 1 €</h3><p>Crée ton compte en 30 secondes, puis retire tes gains sur un compte FaucetPay gratuit.</p></div></li>
+        </ol>
+        <div class="proof" id="preuve" hidden></div>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:0">
+      <div class="wrap video-row">
+        <video controls preload="none" playsinline poster="media/explication.jpg" width="320" height="569">
+          <source src="media/explication.mp4" type="video/mp4">
+        </video>
+        <div>
+          <h2>Pistachmoney en 36 secondes</h2>
+          <p style="margin-top:12px">Pistache, notre mascotte, explique qui paie, combien tu peux gagner et comment retirer.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block faq" id="questions">
+      <div class="wrap">
+        <h2>Est-ce une arnaque ?</h2>
+        <details class="big" open>
+          <summary>La réponse honnête</summary>
+          <p>Non, mais ce n’est pas un moyen de devenir riche. Un sondage rapporte de quelques centimes à environ 1 €. Tu ne paies jamais rien, et on ne te demande jamais ta carte bancaire.</p>
+        </details>
+        <details>
+          <summary>Pourquoi un sondage m’a refusé ?</summary>
+          <p>Les entreprises cherchent des profils précis. Si tu ne corresponds pas, le sondage s’arrête après quelques questions, parfois avec une petite compensation. Ça arrive à tout le monde : passe simplement au suivant.</p>
+        </details>
+        <details>
+          <summary>Qui paie vraiment ?</summary>
+          <p>Les entreprises qui créent les sondages et les jeux, par l’intermédiaire de régies spécialisées. Elles paient Pistachmoney quand ta participation est validée, et on te reverse la moitié.</p>
+        </details>
+        <details>
+          <summary>Comment je suis payé ?</summary>
+          <p>En sats, de petites fractions de Bitcoin, envoyées sur ton compte FaucetPay dès 1 €. Le Bitcoin permet d’envoyer quelques centimes n’importe où sans frais bancaires. Les frais de réseau du retrait sont à ta charge, et le premier retrait est possible 24 heures après l’inscription.</p>
+        </details>
+        <details>
+          <summary>Que deviennent mes données ?</summary>
+          <p>Pistachmoney ne vend pas tes données. Les sondages sont menés par les entreprises partenaires : ne leur donne jamais de mot de passe ni de carte bancaire. Tout est détaillé dans la <a href="confidentialite.html">politique de confidentialité</a>.</p>
+        </details>
+        <details>
+          <summary>Qui est derrière Pistachmoney ?</summary>
+          <p>Un projet français indépendant. Une question ? Écris à <a href="mailto:contact@pistachmoney.com">contact@pistachmoney.com</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="block end">
+      <div class="wrap">
+        <h2>Le plus simple, c’est d’essayer un sondage.</h2>
+        <p>Une minute suffit pour voir comment ça marche. Si ça ne te plaît pas, tu fermes la page, et c’est tout.</p>
+        <a class="cta" data-app href="https://app.pistachmoney.com/">Essayer un sondage</a>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="wrap">
+      <nav>
+        <a href="cgu.html">Conditions d’utilisation</a>
+        <a href="confidentialite.html">Confidentialité</a>
+        <a href="presentation.html">Présentation</a>
+        <a href="mailto:contact@pistachmoney.com">Contact</a>
+      </nav>
+      <p>Pistachmoney, projet français. Réservé aux personnes majeures.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Le lien de parrainage (?ref=CODE) suit le visiteur jusqu'à l'appli.
+      var ref = new URLSearchParams(location.search).get("ref");
+      var url = "https://app.pistachmoney.com/" + (ref && /^[A-Za-z0-9]{3,16}$/.test(ref) ? "?ref=" + encodeURIComponent(ref) : "");
+      document.querySelectorAll("a[data-app]").forEach(function (a) { a.href = url; });
+
+      // Preuve : affichée seulement quand de vrais retraits ont été payés.
+      fetch("https://app.pistachmoney.com/api/stats/public")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.paidWithdrawals) return;
+          var el = document.getElementById("preuve");
+          var n = d.paidWithdrawals.toLocaleString("fr-FR");
+          var sats = (d.paidSats || 0).toLocaleString("fr-FR");
+          var last = d.lastPaidAt ? new Date(d.lastPaidAt).toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) : null;
+          el.innerHTML = "<strong>" + n + (d.paidWithdrawals > 1 ? " retraits déjà payés" : " retrait déjà payé") + "</strong>" +
+            "<span>" + sats + " sats envoyés aux membres" + (last ? ", dernier paiement le " + last : "") + ".</span>";
+          el.hidden = false;
+        })
+        .catch(function () {});
+    })();
+  </script>
 </body>
 </html>
